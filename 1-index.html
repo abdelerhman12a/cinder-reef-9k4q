@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة مهام إنستينكت</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#060d1f; --bg2:#0a1430; --card:#0d1a3d; --card2:#101f49;
+    --cyan:#22d3ee; --cyan-soft:rgba(34,211,238,.14);
+    --amber:#fbbf24; --violet:#a78bfa; --green:#34d399;
+    --text:#e5edfaff; --muted:#8aa0c8;
+    --border:rgba(34,211,238,.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Cairo',system-ui,sans-serif;
+    background:radial-gradient(1200px 600px at 85% -10%, rgba(34,211,238,.10), transparent 60%),
+               radial-gradient(900px 500px at 10% 110%, rgba(167,139,250,.08), transparent 60%),
+               var(--bg);
+    color:var(--text); min-height:100vh; padding:24px 16px 64px;
+  }
+  .wrap{max-width:980px;margin:0 auto}
+  header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:6px}
+  .logo{display:flex;align-items:center;gap:10px}
+  .orb{width:38px;height:38px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, #67e8f9, #0891b2 70%);
+    box-shadow:0 0 18px rgba(34,211,238,.7), 0 0 44px rgba(34,211,238,.35);}
+  h1{font-size:1.35rem;font-weight:800}
+  .sub{color:var(--muted);font-size:.85rem;margin-bottom:18px}
+  .sub b{color:var(--cyan);font-weight:700}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0 8px}
+  .kpi{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--border);
+    border-radius:16px;padding:16px 18px;position:relative;overflow:hidden}
+  .kpi::after{content:"";position:absolute;inset-inline-start:-40%;top:-60%;width:60%;height:220%;
+    background:linear-gradient(90deg,transparent,rgba(34,211,238,.10),transparent);transform:rotate(18deg)}
+  .kpi .num{font-size:1.9rem;font-weight:800;line-height:1.1}
+  .kpi .lbl{color:var(--muted);font-size:.82rem;margin-top:2px}
+  .kpi.c-cyan .num{color:var(--cyan);text-shadow:0 0 14px rgba(34,211,238,.6)}
+  .kpi.c-amber .num{color:var(--amber);text-shadow:0 0 14px rgba(251,191,36,.5)}
+  .kpi.c-violet .num{color:var(--violet);text-shadow:0 0 14px rgba(167,139,250,.5)}
+  .kpi.c-green .num{color:var(--green);text-shadow:0 0 14px rgba(52,211,153,.5)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+  .chip{border:1px solid var(--border);background:var(--card);color:var(--muted);
+    border-radius:999px;padding:7px 16px;font-family:inherit;font-size:.85rem;font-weight:700;cursor:pointer;transition:.15s}
+  .chip:hover{color:var(--text);border-color:var(--cyan)}
+  .chip.on{background:var(--cyan-soft);color:var(--cyan);border-color:var(--cyan);
+    box-shadow:0 0 12px rgba(34,211,238,.25)}
+  section{background:linear-gradient(160deg,var(--card),rgba(13,26,61,.55));border:1px solid var(--border);
+    border-radius:18px;padding:16px 18px;margin-bottom:14px}
+  section.hidden{display:none}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+  .sec-head h2{font-size:1.05rem;font-weight:800;display:flex;align-items:center;gap:8px}
+  .sec-head h2::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--cyan);
+    box-shadow:0 0 10px var(--cyan)}
+  .sec-upd{color:var(--muted);font-size:.75rem}
+  .task{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:10px 12px;border-radius:12px;border:1px solid transparent}
+  .task:hover{background:rgba(34,211,238,.05);border-color:rgba(34,211,238,.12)}
+  .task .t-label{font-size:.92rem;font-weight:600}
+  .task .t-meta{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .age{color:var(--muted);font-size:.72rem;white-space:nowrap}
+  .pill{font-size:.72rem;font-weight:800;border-radius:999px;padding:4px 12px;white-space:nowrap}
+  .pill.active{color:var(--cyan);background:var(--cyan-soft);border:1px solid rgba(34,211,238,.4)}
+  .pill.waiting-user{color:var(--amber);background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.35)}
+  .pill.waiting-other{color:var(--violet);background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.35)}
+  .refresh{position:fixed;bottom:18px;inset-inline-start:18px;border:1px solid var(--cyan);
+    background:rgba(13,26,61,.9);color:var(--cyan);border-radius:999px;padding:10px 18px;
+    font-family:inherit;font-weight:800;font-size:.85rem;cursor:pointer;
+    box-shadow:0 0 18px rgba(34,211,238,.3);backdrop-filter:blur(6px)}
+  .refresh:active{transform:scale(.96)}
+  .err{color:#fca5a5;text-align:center;padding:40px 0;font-weight:700}
+  footer{color:var(--muted);text-align:center;font-size:.72rem;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo"><div class="orb"></div><h1>إنستينكت شغال على إيه دلوقتي؟</h1></div>
+  </header>
+  <div class="sub">آخر تحديث للصفحة: <b id="pageUpd">…</b></div>
+
+  <div class="kpis">
+    <div class="kpi c-cyan"><div class="num" id="kActive">–</div><div class="lbl">شغال عليه</div></div>
+    <div class="kpi c-amber"><div class="num" id="kUser">–</div><div class="lbl">مستنيك</div></div>
+    <div class="kpi c-violet"><div class="num" id="kOther">–</div><div class="lbl">مستني حد تاني</div></div>
+    <div class="kpi c-green"><div class="num" id="kTotal">–</div><div class="lbl">إجمالي المهام</div></div>
+  </div>
+
+  <div class="chips" id="chips">
+    <button class="chip on" data-f="all">الكل</button>
+    <button class="chip" data-f="active">شغال عليه</button>
+    <button class="chip" data-f="waiting-user">مستنيك</button>
+    <button class="chip" data-f="waiting-other">مستني حد تاني</button>
+  </div>
+
+  <main id="sections"><div class="err" style="color:var(--muted)">بحمّل…</div></main>
+  <footer>الصفحة دي بتتحدث تلقائيًا مع كل تغيير في المهام · اللينك ده ليك انت بس</footer>
+</div>
+<button class="refresh" onclick="load(true)">↻ تحديث</button>
+
+<script>
+const STATUS = {
+  'active':        {pill:'شغال عليه',     cls:'active'},
+  'waiting-user':  {pill:'مستنيك',        cls:'waiting-user'},
+  'waiting-other': {pill:'مستني حد تاني', cls:'waiting-other'}
+};
+let DATA = null;
+let filter = 'all';
+
+function fmt(ts){
+  try{
+    const d = new Date(ts);
+    return new Intl.DateTimeFormat('ar-EG',{dateStyle:'medium',timeStyle:'short',timeZone:'Africa/Cairo'}).format(d);
+  }catch(e){ return ts; }
+}
+
+function render(){
+  const main = document.getElementById('sections');
+  main.innerHTML = '';
+  let counts = {active:0,'waiting-user':0,'waiting-other':0};
+  DATA.sections.forEach(s => s.tasks.forEach(t => counts[t.status] = (counts[t.status]||0)+1));
+  document.getElementById('kActive').textContent = counts.active||0;
+  document.getElementById('kUser').textContent   = counts['waiting-user']||0;
+  document.getElementById('kOther').textContent  = counts['waiting-other']||0;
+  document.getElementById('kTotal').textContent  = DATA.sections.reduce((n,s)=>n+s.tasks.length,0);
+  document.getElementById('pageUpd').textContent = fmt(DATA.generated_at);
+
+  DATA.sections.forEach(s=>{
+    const visible = s.tasks.filter(t => filter==='all' || t.status===filter);
+    if(!visible.length) return;
+    const sec = document.createElement('section');
+    const head = document.createElement('div'); head.className='sec-head';
+    const h = document.createElement('h2'); h.textContent = s.name;
+    const u = document.createElement('span'); u.className='sec-upd'; u.textContent = 'آخر تحديث: '+s.updated;
+    head.appendChild(h); head.appendChild(u); sec.appendChild(head);
+    visible.forEach(t=>{
+      const st = STATUS[t.status]||STATUS['active'];
+      const row = document.createElement('div'); row.className='task';
+      const lbl = document.createElement('div'); lbl.className='t-label'; lbl.textContent = t.label;
+      const meta = document.createElement('div'); meta.className='t-meta';
+      if(t.age){ const a=document.createElement('span'); a.className='age'; a.textContent=t.age; meta.appendChild(a); }
+      const p = document.createElement('span'); p.className='pill '+st.cls; p.textContent = st.pill;
+      meta.appendChild(p);
+      row.appendChild(lbl); row.appendChild(meta);
+      sec.appendChild(row);
+    });
+    main.appendChild(sec);
+  });
+  if(!main.children.length){
+    main.innerHTML = '<div class="err" style="color:var(--muted)">مفيش مهام بالفلتر ده</div>';
+  }
+}
+
+async function load(bust){
+  try{
+    const url = 'data.json' + (bust ? ('?t='+Date.now()) : '');
+    const r = await fetch(url, {cache:'no-store'});
+    if(!r.ok) throw new Error(r.status);
+    DATA = await r.json();
+    render();
+  }catch(e){
+    document.getElementById('sections').innerHTML = '<div class="err">حصلت مشكلة في تحميل البيانات — جرب تحديث</div>';
+  }
+}
+
+document.getElementById('chips').addEventListener('click', e=>{
+  const b = e.target.closest('.chip'); if(!b) return;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  b.classList.add('on'); filter = b.dataset.f; render();
+});
+
+load(false);
+setInterval(()=>load(true), 120000);
+</script>
+</body>
+</html>

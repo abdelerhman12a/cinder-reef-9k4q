@@ -1,0 +1,89 @@
+{
+  "generated_at": "2026-12-03T00:16:00+02:00",
+  "sections": [
+    {
+      "id": "clinic",
+      "name": "عيادتي حالا",
+      "updated": "من ١٠ أيام",
+      "tasks": [
+        {"label": "تجهيز نظام العيادة لتجربة أولى آمنة (pilot)", "status": "active", "age": "من ١٠ أيام"},
+        {"label": "تصميم عيادتي حالا على Figma على مرجع تحليلي", "status": "active", "age": "من ١٠ أيام"},
+        {"label": "ربط الواتساب وطلبات الحجز جوه التطبيق", "status": "waiting-user", "age": "من ١٥ يوم"},
+        {"label": "الموقع يفتح بثبات على الموبايل (مشكلة الصفحة البيضا)", "status": "waiting-user", "age": "من ١٠ أيام"},
+        {"label": "الدكتور يعيّن الريسبشن بشكل آمن", "status": "waiting-user", "age": "من ١٠ أيام"},
+        {"label": "نموذج صوت موثوق للتطبيق", "status": "waiting-user", "age": "من ٨ أيام"},
+        {"label": "دمج نظام CRM مناسب", "status": "waiting-user", "age": "من ٦ أيام"},
+        {"label": "رد على استفسار دكتور + تحليل أسعار المنافسين", "status": "waiting-other", "age": "من ١١ يوم"}
+      ]
+    },
+    {
+      "id": "medsim",
+      "name": "MedSim / MedQuest",
+      "updated": "من ٧ أيام",
+      "tasks": [
+        {"label": "أنيميشن 3D جوه اللعبة بـ Blender", "status": "active", "age": "من ٧ أيام"},
+        {"label": "حالات الكتاب المدرسي شغالة على الموبايل", "status": "waiting-user", "age": "من ٢٢ يوم"},
+        {"label": "منصة MedQuest للتفكير الإكلينيكي safe-to-fail", "status": "waiting-user", "age": "من ١٩ يوم"},
+        {"label": "إظهار طفل واحد بأعراض الحالة الظاهرة", "status": "waiting-user", "age": "من ٧ أيام"},
+        {"label": "README + بحث الجاهزية الإكلينيكية (Gemini)", "status": "waiting-user", "age": "من ٧ أيام"}
+      ]
+    },
+    {
+      "id": "kadr",
+      "name": "Kadr",
+      "updated": "من ١٣ يوم",
+      "tasks": [
+        {"label": "التنسيق اليومي مع شريك Kadr", "status": "active", "age": "من ١٥ يوم"},
+        {"label": "تقارير العملاء المحتملين اليومية المشتركة", "status": "waiting-other", "age": "من ١٣ يوم"}
+      ]
+    },
+    {
+      "id": "business",
+      "name": "البزنس والبيتشات",
+      "updated": "من ساعتين",
+      "tasks": [
+        {"label": "كونسبت متجر 3D لتيشيرتات نادي كورة", "status": "active", "age": "من ١٨ ساعة"},
+        {"label": "متجر أديداس 3D من فيديو walkthrough مولّد", "status": "active", "age": "من ١٨ ساعة"},
+        {"label": "منصة تفتيش: ١٧ قسم ومتابعة امتثال بالصور", "status": "active", "age": "من ساعتين"},
+        {"label": "ديمو كتاب كيمياء تفاعلي لصفحة كيمياء", "status": "waiting-user", "age": "من ١٦ يوم"},
+        {"label": "إيميل عرض المحل للشركات المقصودة", "status": "waiting-user", "age": "من يومين"},
+        {"label": "عشر معاينات مواقع من فيديوهات مرجعية على GitHub", "status": "waiting-user", "age": "من ٦ أيام"},
+        {"label": "سكريبت ورسالة بيتش لصفحة حجز استشارات", "status": "waiting-user", "age": "من ٦ أيام"},
+        {"label": "بيتش تطبيق لمطعم برجر سوشيال ميديا قوي ومفيش عنده آب", "status": "waiting-user", "age": "من ٥ أيام"},
+        {"label": "تأهيل عميل محتمل من فيسبوك", "status": "waiting-user", "age": "من ٣ أيام"},
+        {"label": "بحث ورسالة بريف لصفحة دكتور أسنان على فيسبوك", "status": "waiting-user", "age": "من يومين"},
+        {"label": "كونسبت موقع عيادة دكتور + تطبيق Rust", "status": "waiting-user", "age": "من ٧ أيام"},
+        {"label": "تجميع داتا فرق الكوميونيتي السبعة ومعرفة الناقص", "status": "waiting-other", "age": "من ٩ أيام"}
+      ]
+    },
+    {
+      "id": "research",
+      "name": "أبحاث",
+      "updated": "من يومين",
+      "tasks": [
+        {"label": "اختيار اتجاه الـ Medical AI من قائمة الأبحاث", "status": "waiting-user", "age": "من يومين"},
+        {"label": "فيديوهات شرح دراسة السوق المسجلة (١٠٠ خدمة)", "status": "waiting-user", "age": "من ٧ أيام"},
+        {"label": "تجربة AI Scientist و Paper Orchestra كل واحد لوحده قبل الدمج", "status": "waiting-other", "age": "من ٧ أيام"}
+      ]
+    },
+    {
+      "id": "study",
+      "name": "المذاكرة",
+      "updated": "من ٤ أيام",
+      "tasks": [
+        {"label": "تغطية مذاكرة الموديول وتمارين الاسترجاع", "status": "waiting-user", "age": "من ١٥ يوم"},
+        {"label": "ديمو كوتش صوتي لكتاب الثيوري", "status": "waiting-user", "age": "من ٤ أيام"}
+      ]
+    },
+    {
+      "id": "personal",
+      "name": "شخصي",
+      "updated": "من دقايق",
+      "tasks": [
+        {"label": "الداشبورد ده نفسه — نسخة مباشرة بمهام إنستينكت", "status": "active", "age": "دلوقتي"},
+        {"label": "موضوع شخصي", "status": "waiting-user", "age": "من ساعتين"},
+        {"label": "قبول دعوة ريبو جديدة على GitHub من عضو التيم", "status": "waiting-user", "age": "من ٤٤ دقيقة"}
+      ]
+    }
+  ]
+}
