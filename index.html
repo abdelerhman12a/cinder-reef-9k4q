@@ -66,6 +66,7 @@
   .pill.active{color:var(--cyan);background:var(--cyan-soft);border:1px solid rgba(34,211,238,.4)}
   .pill.waiting-user{color:var(--amber);background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.35)}
   .pill.waiting-other{color:var(--violet);background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.35)}
+  .pill.done{color:var(--green);background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.35)}
   .refresh{position:fixed;bottom:18px;inset-inline-start:18px;border:1px solid var(--cyan);
     background:rgba(13,26,61,.9);color:var(--cyan);border-radius:999px;padding:10px 18px;
     font-family:inherit;font-weight:800;font-size:.85rem;cursor:pointer;
@@ -94,6 +95,7 @@
     <button class="chip" data-f="active">شغال عليه</button>
     <button class="chip" data-f="waiting-user">مستنيك</button>
     <button class="chip" data-f="waiting-other">مستني حد تاني</button>
+    <button class="chip" data-f="done">تم ✓</button>
   </div>
 
   <main id="sections"><div class="err" style="color:var(--muted)">بحمّل…</div></main>
@@ -105,7 +107,8 @@
 const STATUS = {
   'active':        {pill:'شغال عليه',     cls:'active'},
   'waiting-user':  {pill:'مستنيك',        cls:'waiting-user'},
-  'waiting-other': {pill:'مستني حد تاني', cls:'waiting-other'}
+  'waiting-other': {pill:'مستني حد تاني', cls:'waiting-other'},
+  'done':          {pill:'تم ✓',        cls:'done'}
 };
 let DATA = null;
 let filter = 'all';
